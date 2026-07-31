@@ -13,7 +13,21 @@ body {
   display: grid;
   grid-template-columns: repeat(1, 1fr);
   gap: 46px;
-  padding: 0 40px;
+  padding: 50px 40px;
+}
+
+@media (min-width: 488px) {
+  .menu {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .menu {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 28px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -31,7 +45,7 @@ body {
 }
 
 .card {
-  width: 198px;
+  width: 200px;
   height: 406px;
   display: flex;
   flex-direction: column;
@@ -144,4 +158,19 @@ body {
   background-color: white;
   color: $accent-color;
   border-color: $accent-color;
+}
+
+.card {
+  transition: transform 300ms ease, box-shadow 300ms ease;
+  transform-origin: center center;
+}
+
+.card:hover {
+  transform: scale(1.2);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+.card:hover .card__title {
+  color: #34568b;
+  transition: color 300ms ease;
 }
